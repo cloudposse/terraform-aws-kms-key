@@ -10,6 +10,18 @@ variable "enable_key_rotation" {
   description = "Specifies whether key rotation is enabled"
 }
 
+variable "rotation_period_in_days" {
+  type        = number
+  default     = null
+  description = "Custom period of time between each rotation date. Must be a number between 90 and 2560 (inclusive)."
+}
+
+variable "bypass_policy_lockout_safety_check" {
+  type        = bool
+  default     = false
+  description = "A flag to indicate whether to bypass the key policy lockout safety check. Setting this value to true increases the risk that the KMS key becomes unmanageable. Do not set this value to true indiscriminately. For more information, refer to https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-default-allow-root-enable-iam."
+}
+
 variable "description" {
   type        = string
   default     = "Parameter Store KMS master key"
